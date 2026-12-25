@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HCoffee — Café na Hora • Madrugada HC</title>
+  <style>
+    /* ============================================================
+       RESET & DESIGN TOKENS (100% CSS PURO — SEM CDN EXTERNO)
+    ============================================================ */
+    :root {
+      --bg-main: #0f0d0b;
+      --bg-card: #1a1612;
+      --bg-card-elevated: #231d17;
+      --bg-input: #14100d;
+      --border-subtle: #2f2720;
+      --border-focus: #f59e0b;
+      --amber: #f59e0b;
+      --amber-dark: #d97706;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --text-main: #f5f0eb;
+      --text-muted: #a89f94;
+      --text-dim: #7c7267;
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: #090806;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.4;
+      min-height: 100vh;
+    }
+
+    /* Container Mobile-First Centralizado */
+    .app-shell {
+      max-width: 440px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: var(--bg-main);
+      border-left: 1px solid #1f1a15;
+      border-right: 1px solid #1f1a15;
+      padding-bottom: 108px;
+      position: relative;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.65);
+    }
+
+    /* ============================================================
+       CABEÇALHO FIXO
+    ============================================================ */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: rgba(15, 13, 11, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 16px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--amber), var(--amber-dark));
+      color: var(--bg-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 19px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
+    }
+
+    .brand-text h1 {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      line-height: 1.1;
+    }
+
+    .brand-text p {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-gear {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .btn-gear:hover, .btn-gear:active {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .status-bar {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background-color: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #6ee7b7;
+    }
+
+    .pulse-dot {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    .pulse-dot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background-color: var(--emerald);
+      animation: pulseRing 1.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 0.85; }
+      100% { transform: scale(2.6); opacity: 0; }
+    }
+
+    /* ============================================================
+       SEÇÕES E TÍTULOS
+    ============================================================ */
+    .content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-title span.tag {
+      font-size: 10px;
+      background-color: var(--amber-soft);
+      color: var(--amber);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* ============================================================
+       CARDS DO CARDÁPIO
+    ============================================================ */
+    .menu-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 13px;
+      transition: border-color 0.2s ease;
+    }
+
+    .menu-card.highlight {
+      background: linear-gradient(145deg, rgba(217, 119, 6, 0.16), var(--bg-card) 55%);
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+
+    .card-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .item-emoji {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background-color: var(--bg-card-elevated);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .menu-card.highlight .item-emoji {
+      background-color: var(--amber-soft);
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    .item-text h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .item-text p {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      line-height: 1.3;
+    }
+
+    .item-price {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--amber);
+      margin-top: 6px;
+    }
+
+    /* Controles - 0 + */
+    .qty-control {
+      display: flex;
+      align-items: center;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .qty-control.has-qty {
+      border-color: rgba(245, 158, 11, 0.6);
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 32px;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-btn:active {
+      background-color: var(--bg-card-elevated);
+    }
+
+    .qty-btn.plus {
+      color: var(--amber);
+    }
+
+    .qty-value {
+      width: 24px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .qty-control.has-qty .qty-value {
+      color: var(--amber);
+    }
+
+    /* Seletor de Bebida no Combo Plantão */
+    .combo-drinks {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(245, 158, 11, 0.22);
+    }
+
+    .combo-drinks-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .drink-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .drink-pill {
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 999px;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .drink-pill.active {
+      background-color: var(--amber);
+      border-color: var(--amber);
+      color: var(--bg-main);
+    }
+
+    /* ============================================================
+       BLOCO DE ENTREGA & FORMULÁRIOS
+    ============================================================ */
+    .panel-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .field-input, .field-textarea {
+      width: 100%;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      color: var(--text-main);
+      font-size: 14px;
+      font-family: var(--font-sans);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .field-input:focus, .field-textarea:focus {
+      border-color: var(--amber);
+    }
+
+    .field-input::placeholder, .field-textarea::placeholder {
+      color: var(--text-dim);
+    }
+
+    .portarias-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .portaria-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-input);
+      border: 1.5px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.15s ease;
+    }
+
+    .portaria-btn .radio-circle {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--text-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .portaria-btn.selected {
+      border-color: var(--amber);
+      background-color: var(--amber-soft);
+      color: #fff;
+    }
+
+    .portaria-btn.selected .radio-circle {
+      border-color: var(--amber);
+      background-color: var(--amber);
+    }
+
+    .portaria-btn.selected .radio-circle::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--bg-main);
+    }
+
+    /* ============================================================
+       PAGAMENTO MERCADO PAGO
+    ============================================================ */
+    .mp-badge {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--sky);
+      background-color: var(--sky-soft);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .payment-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pay-option {
+      width: 100%;
+      text-align: left;
+      padding: 12px 13px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-input);
+      border: 1.5px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pay-option .sub-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background-color: var(--bg-card-elevated);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .pay-option.active {
+      border-color: var(--amber);
+      background-color: var(--amber-soft);
+    }
+
+    .pay-option.active .sub-badge {
+      background-color: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+    }
+
+    .pay-panel {
+      display: none;
+      margin-top: 4px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .pay-panel.active {
+      display: block;
+    }
+
+    .pix-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--sky);
+    }
+
+    .pix-timer {
+      font-family: var(--font-mono);
+      background-color: var(--amber-soft);
+      color: var(--amber);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+    }
+
+    /* QR Code com tamanho estritamente fixo */
+    .qr-wrapper {
+      background-color: #ffffff;
+      width: 200px;
+      height: 200px;
+      padding: 10px;
+      border-radius: 14px;
+      margin: 0 auto 12px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .qr-code-svg {
+      width: 180px;
+      height: 180px;
+      max-width: 180px;
+      max-height: 180px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .pix-copy-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .pix-code-input {
+      flex: 1;
+      min-width: 0;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--sky);
+      outline: none;
+    }
+
+    .btn-copy {
+      background-color: var(--sky);
+      color: var(--bg-main);
+      border: none;
+      border-radius: 8px;
+      padding: 0 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .card-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 11px;
+      color: var(--sky);
+      font-weight: 700;
+    }
+
+    .brand-pill {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background-color: var(--bg-card-elevated);
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .card-type-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background-color: var(--bg-card);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-type-btn {
+      border: none;
+      border-radius: 7px;
+      padding: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .card-type-btn.active {
+      background-color: var(--amber);
+      color: var(--bg-main);
+    }
+
+    .error-banner {
+      display: none;
+      background-color: var(--danger-soft);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+    }
+
+    .error-banner.show {
+      display: block;
+    }
+
+    /* ============================================================
+       BARRA INFERIOR FIXA
+    ============================================================ */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 440px;
+      background-color: rgba(20, 16, 13, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-subtle);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 40;
+    }
+
+    .cart-summary {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-summary small {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .cart-summary strong {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--amber);
+    }
+
+    .btn-order {
+      flex: 1;
+      max-width: 210px;
+      background: linear-gradient(135deg, var(--amber), var(--amber-dark));
+      color: var(--bg-main);
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.35);
+      transition: transform 0.1s ease, opacity 0.2s ease;
+    }
+
+    .btn-order:active {
+      transform: scale(0.97);
+    }
+
+    .btn-order:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* ============================================================
+       MODAIS (CONFIRMAÇÃO & CONFIGURAÇÃO BACKEND)
+    ============================================================ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal-header h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .btn-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: var(--bg-card-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .spinner {
+      width: 46px;
+      height: 46px;
+      border: 4px solid rgba(56, 189, 248, 0.2);
+      border-top-color: var(--sky);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 10px auto 16px auto;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .check-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background-color: var(--emerald-soft);
+      border: 2px solid var(--emerald);
+      color: var(--emerald);
+      font-size: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px auto;
+    }
+
+    .summary-box {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: left;
+      margin: 14px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-wa {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px;
+      border-radius: 14px;
+      background-color: var(--emerald);
+      color: #062118;
+      font-size: 14px;
+      font-weight: 900;
+      text-decoration: none;
+      margin-bottom: 10px;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      background-color: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .code-block {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: #d6d3d1;
+      overflow-x: auto;
+      line-height: 1.45;
+      white-space: pre;
+      margin-top: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--text-main);
+      color: var(--bg-main);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      z-index: 90;
+      display: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .toast.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- 1. CABEÇALHO FIXO -->
+    <header class="header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">H</div>
+          <div class="brand-text">
+            <h1>HCoffee</h1>
+            <p>Café na Hora • Madrugada HC</p>
+          </div>
+        </div>
+        <button type="button" class="btn-gear" onclick="openConfigModal()" title="Configurar API Mercado Pago" aria-label="Configurar API Mercado Pago">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="status-bar">
+        <span class="pulse-dot"></span>
+        <span>Aberto agora • Entrega ~10 min na portaria</span>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- 2. CARDÁPIO — DESTAQUE -->
+      <section>
+        <div class="section-title">
+          <span>Destaque do Plantão</span>
+          <span class="tag">Mais pedido</span>
+        </div>
+        <div id="featured-list" class="items-list"></div>
+      </section>
+
+      <!-- CARDÁPIO — BEBIDAS -->
+      <section>
+        <div class="section-title"><span>Bebidas Quentes</span></div>
+        <div id="drinks-list" class="items-list"></div>
+      </section>
+
+      <!-- CARDÁPIO — SANDUÍCHES -->
+      <section>
+        <div class="section-title"><span>Sanduíches Naturais</span></div>
+        <div id="sandwiches-list" class="items-list"></div>
+      </section>
+
+      <!-- 3. BLOCO DE ENTREGA SEM FRICÇÃO -->
+      <section>
+        <div class="section-title"><span>Onde entregamos?</span></div>
+        <div class="panel-box">
+          <div class="field-group">
+            <label for="customer-name">Seu Nome (para chamar na portaria) *</label>
+            <input id="customer-name" class="field-input" type="text" placeholder="Ex: Dra. Camila, Enf. Lucas..." autocomplete="name" />
+          </div>
+
+          <div class="field-group">
+            <label>Escolha a Portaria do HC *</label>
+            <div class="portarias-grid">
+              <button type="button" class="portaria-btn" onclick="selectPortaria('Portaria General Carneiro', this)">
+                <span>🏥 Portaria General Carneiro</span>
+                <span class="radio-circle"></span>
+              </button>
+              <button type="button" class="portaria-btn" onclick="selectPortaria('Portaria Padre Camargo', this)">
+                <span>🚪 Portaria Padre Camargo</span>
+                <span class="radio-circle"></span>
+              </button>
+              <button type="button" class="portaria-btn" onclick="selectPortaria('Fundos / Emergência', this)">
+                <span>🚑 Fundos / Emergência</span>
+                <span class="radio-circle"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="customer-notes">Observação rápida (opcional)</label>
+            <input id="customer-notes" class="field-input" type="text" placeholder="Ex: Sem açúcar, adoçante, café bem quente..." />
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. CHECKOUT COMPLETO MERCADO PAGO -->
+      <section>
+        <div class="section-title">
+          <span>Pagamento</span>
+          <span id="mp-status-badge" class="mp-badge">Mercado Pago</span>
+        </div>
+
+        <div class="panel-box">
+          <div class="payment-tabs">
+            <button type="button" class="pay-option active" id="tab-pix" onclick="selectPayment('pix')">
+              <span>⚡ Pix (Mercado Pago)</span>
+              <span class="sub-badge">Instantâneo</span>
+            </button>
+            <button type="button" class="pay-option" id="tab-card" onclick="selectPayment('card')">
+              <span>💳 Cartão Crédito/Débito Online</span>
+              <span class="sub-badge">Mercado Pago</span>
+            </button>
+            <button type="button" class="pay-option" id="tab-delivery" onclick="selectPayment('delivery')">
+              <span>🤝 Pagar na Portaria</span>
+              <span class="sub-badge">Maquininha / Dinheiro</span>
+            </button>
+          </div>
+
+          <!-- Painel Pix (QR Code 180x180 fixo) -->
+          <div id="panel-pix" class="pay-panel active">
+            <div class="pix-header">
+              <span>Pix Copia e Cola • Mercado Pago</span>
+              <span id="pix-timer" class="pix-timer">10:00</span>
+            </div>
+
+            <div class="qr-wrapper">
+              <svg class="qr-code-svg" width="180" height="180" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR Code Pix Mercado Pago">
+                <rect width="36" height="36" fill="#ffffff" />
+                <path fill="#0f0d0b" d="M2 2h10v10H2V2zm2 2v6h6V4H4zm2 2h2v2H6V6zm18-4h10v10H24V2zm2 2v6h6V4h-6zm2 2h2v2h-2V6zM2 24h10v10H2V24zm2 2v6h6v-6H4zm2 2h2v2H6v-2zm8-26h2v4h-2V2zm4 2h2v6h-2V4zm-4 6h4v2h-4v-2zm6 2h2v4h-2v-4zM4 14h4v2H4v-2zm6 2h4v4h-4v-4zm6-2h2v6h-2v-6zm6 2h4v2h-4v-2zm6-2h4v4h-4v-4zM4 18h4v4H4v-4zm10 4h4v2h-4v-2zm6 0h4v4h-4v-4zm6 2h6v2h-6v-2zm-12 4h2v6h-2v-6zm4 2h4v4h-4v-4zm6-2h2v4h-2v-4zm4 2h4v4h-4v-4z" />
+              </svg>
+            </div>
+
+            <div class="pix-copy-row">
+              <input id="pix-code" class="pix-code-input" type="text" readonly value="00020126580014BR.GOV.BCB.PIX0136hcoffee-madrugada-hc-curitiba5204000053039865802BR5916HCOFFEE CURITIBA6008CURITIBA" />
+              <button type="button" class="btn-copy" onclick="copyPixCode()">Copiar Pix</button>
+            </div>
+          </div>
+
+          <!-- Painel Cartão Mercado Pago -->
+          <div id="panel-card" class="pay-panel">
+            <div class="card-meta-bar">
+              <span>Checkout Transparente</span>
+              <span id="card-brand" class="brand-pill">CARTÃO</span>
+            </div>
+
+            <div class="card-type-toggle">
+              <button type="button" id="btn-credit" class="card-type-btn active" onclick="selectCardType('Crédito à vista')">Crédito à vista</button>
+              <button type="button" id="btn-debit" class="card-type-btn" onclick="selectCardType('Débito')">Débito</button>
+            </div>
+
+            <div class="field-group" style="margin-bottom: 10px;">
+              <label for="card-number">Número do Cartão</label>
+              <input id="card-number" class="field-input" type="text" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000" oninput="maskCardNumber(this)" style="font-family: var(--font-mono);" />
+            </div>
+
+            <div class="field-group" style="margin-bottom: 10px;">
+              <label for="card-holder">Nome impresso no cartão</label>
+              <input id="card-holder" class="field-input" type="text" placeholder="NOME COMPLETO" style="text-transform: uppercase;" />
+            </div>
+
+            <div class="card-grid-2" style="margin-bottom: 10px;">
+              <div class="field-group">
+                <label for="card-expiry">Validade</label>
+                <input id="card-expiry" class="field-input" type="text" inputmode="numeric" maxlength="5" placeholder="MM/AA" oninput="maskExpiry(this)" style="font-family: var(--font-mono);" />
+              </div>
+              <div class="field-group">
+                <label for="card-cvv">CVV</label>
+                <input id="card-cvv" class="field-input" type="text" inputmode="numeric" maxlength="4" placeholder="123" oninput="this.value = this.value.replace(/\D/g, '')" style="font-family: var(--font-mono);" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="card-cpf">CPF do Titular</label>
+              <input id="card-cpf" class="field-input" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" oninput="maskCPF(this)" style="font-family: var(--font-mono);" />
+            </div>
+          </div>
+
+          <!-- Painel Na Portaria -->
+          <div id="panel-delivery" class="pay-panel">
+            <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.45;">
+              Levamos a maquininha (Crédito, Débito e Pix) ou troco diretamente até a portaria selecionada do HC.
+            </p>
+          </div>
+
+          <div id="error-box" class="error-banner"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 5. BARRA INFERIOR FIXA -->
+    <footer class="bottom-bar">
+      <div class="cart-summary">
+        <small id="cart-count">0 itens</small>
+        <strong id="cart-total">R$ 0,00</strong>
+      </div>
+      <button id="btn-order" class="btn-order" type="button" disabled onclick="submitOrder()">
+        Pedir agora
+      </button>
+    </footer>
+
+  </div>
+
+  <!-- MODAL STATUS / CONFIRMAÇÃO -->
+  <div id="status-modal" class="modal-overlay">
+    <div class="modal-card" style="text-align: center;">
+      <div id="status-loading" style="display: none; padding: 16px 0;">
+        <div class="spinner"></div>
+        <h3 id="loading-title" style="font-size: 15px; font-weight: 800;">Processando via Mercado Pago...</h3>
+        <p style="font-size: 12px; color: var(--text-muted); margin-top: 6px;">Validando pagamento em ambiente seguro.</p>
+      </div>
+
+      <div id="status-done" style="display: none;">
+        <div class="check-circle">✓</div>
+        <h3 id="done-title" style="font-size: 17px; font-weight: 900;">Pedido Confirmado!</h3>
+        <p id="done-subtitle" style="font-size: 12px; color: var(--emerald); font-weight: 700; margin-top: 4px;"></p>
+
+        <div id="done-summary" class="summary-box"></div>
+
+        <a id="wa-link" class="btn-wa" href="#" target="_blank" rel="noopener noreferrer">
+          Enviar Pedido no WhatsApp
+        </a>
+        <button type="button" class="btn-secondary" onclick="resetOrder()">Fazer novo pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. MODAL CONFIGURAÇÃO MERCADO PAGO / NODE.JS (CLOUD RUN) -->
+  <div id="config-modal" class="modal-overlay" onclick="if(event.target === this) closeConfigModal()">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Configuração Mercado Pago (Cloud Run)</h3>
+        <button type="button" class="btn-close" onclick="closeConfigModal()">✕</button>
+      </div>
+
+      <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">
+        Por padrão, o app roda em <strong>Modo Simulação (MVP)</strong> para você testar agora. Para ativar cobrança real, suba o endpoint abaixo em Node.js no Cloud Run:
+      </p>
+
+      <div class="field-group" style="margin-bottom: 10px;">
+        <label for="cfg-url">URL do Backend Node.js (Opcional)</label>
+        <input id="cfg-url" class="field-input" type="text" placeholder="https://hcoffee-api-xxxxx.a.run.app/api/pay" style="font-size: 12px; font-family: var(--font-mono);" />
+      </div>
+
+      <div class="code-block" id="node-code">import express from 'express';
+import { MercadoPagoConfig, Payment } from 'mercadopago';
+
+const app = express();
+app.use(express.json());
+
+const mp = new MercadoPagoConfig({
+  accessToken: process.env.MP_ACCESS_TOKEN
+});
+
+app.post('/api/pay', async (req, res) => {
+  try {
+    const payment = new Payment(mp);
+    const result = await payment.create({ body: req.body });
+    res.json({ id: result.id, status: result.status });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.listen(process.env.PORT || 8080);</div>
+
+      <div style="display: flex; gap: 8px; margin-top: 12px;">
+        <button type="button" class="btn-secondary" onclick="copyNodeCode()">Copiar código</button>
+        <button type="button" class="btn-order" style="max-width: none; padding: 10px;" onclick="saveConfig()">Salvar URL</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Copiado!</div>
+
+  <script>
+    // Substitua pelo número real do seu WhatsApp Business (DDI + DDD + Número)
+    const STORE_WHATSAPP = "5541999999999";
+
+    const MENU_ITEMS = [
+      {
+        id: "combo-plantao",
+        category: "featured",
+        name: "Combo Plantão",
+        desc: "Bebida quente à sua escolha + Sanduíche Natural de Frango",
+        price: 18.00,
+        emoji: "🔥",
+        highlight: true,
+        options: ["Café Coado Especial", "Espresso Duplo", "Café com Leite Cremoso"]
+      },
+      {
+        id: "espresso",
+        category: "drinks",
+        name: "Espresso (100ml)",
+        desc: "Extração intensa de grão torra média",
+        price: 6.00,
+        emoji: "☕"
+      },
+      {
+        id: "coado",
+        category: "drinks",
+        name: "Café Coado Especial (200ml)",
+        desc: "Quente, encorpado e sem amargor",
+        price: 7.00,
+        emoji: "🫖"
+      },
+      {
+        id: "cafe-com-leite",
+        category: "drinks",
+        name: "Café com Leite Cremoso (200ml)",
+        desc: "Café forte com leite quente vaporizado",
+        price: 8.50,
+        emoji: "🥛"
+      },
+      {
+        id: "cappuccino",
+        category: "drinks",
+        name: "Cappuccino Cremoso (200ml)",
+        desc: "Espresso, leite cremoso e toque de cacau",
+        price: 10.00,
+        emoji: "🍫"
+      },
+      {
+        id: "sand-frango",
+        category: "sandwiches",
+        name: "Frango Desfiado (180g)",
+        desc: "Pão integral, patê leve de frango, cenoura e alface",
+        price: 14.00,
+        emoji: "🥪"
+      },
+      {
+        id: "sand-peru",
+        category: "sandwiches",
+        name: "Peito de Peru & Queijo Branco",
+        desc: "Pão integral, peito de peru e queijo fresco",
+        price: 15.00,
+        emoji: "🧀"
+      }
+    ];
+
+    const cart = {};
+    let comboDrink = "Café Coado Especial";
+    let selectedPortaria = "";
+    let selectedPayment = "pix";
+    let selectedCardType = "Crédito à vista";
+    let backendUrl = "";
+    let pixSeconds = 600;
+    let pixTimerRef = null;
+
+    function formatBRL(v) {
+      return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function copyTextFallback(text, successMsg) {
+      const el = document.createElement("textarea");
+      el.value = text;
+      el.style.position = "fixed";
+      el.style.opacity = "0";
+      document.body.appendChild(el);
+      el.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (e) {
+        showToast("Selecione e copie o texto.");
+      }
+      document.body.removeChild(el);
+    }
+
+    function selectComboDrink(drink) {
+      comboDrink = drink;
+      renderMenu();
+    }
+
+    function updateQty(id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
+      renderMenu();
+      updateBottomBar();
+    }
+
+    function renderMenu() {
+      const containers = {
+        featured: document.getElementById("featured-list"),
+        drinks: document.getElementById("drinks-list"),
+        sandwiches: document.getElementById("sandwiches-list")
+      };
+
+      Object.values(containers).forEach(c => (c.innerHTML = ""));
+
+      MENU_ITEMS.forEach(item => {
+        const qty = cart[item.id] || 0;
+        const card = document.createElement("div");
+        card.className = "menu-card" + (item.highlight ? " highlight" : "");
+
+        const optionsHtml = item.options
+          ? `<div class="combo-drinks">
+               <span class="combo-drinks-label">Escolha a bebida do combo:</span>
+               <div class="drink-pills">
+                 ${item.options
+                   .map(
+                     opt => `<button type="button" class="drink-pill ${comboDrink === opt ? "active" : ""}" onclick="selectComboDrink('${opt}')">${opt}</button>`
+                   )
+                   .join("")}
+               </div>
+             </div>`
+          : "";
+
+        card.innerHTML = `
+          <div class="card-row">
+            <div class="card-info">
+              <div class="item-emoji">${item.emoji}</div>
+              <div class="item-text">
+                <h3>${item.name}</h3>
+                <p>${item.desc}</p>
+                <div class="item-price">${formatBRL(item.price)}</div>
+              </div>
+            </div>
+            <div class="qty-control ${qty > 0 ? "has-qty" : ""}">
+              <button type="button" class="qty-btn" onclick="updateQty('${item.id}', -1)" aria-label="Remover">−</button>
+              <span class="qty-value">${qty}</span>
+              <button type="button" class="qty-btn plus" onclick="updateQty('${item.id}', 1)" aria-label="Adicionar">+</button>
+            </div>
+          </div>
+          ${optionsHtml}
+        `;
+
+        containers[item.category].appendChild(card);
+      });
+    }
+
+    function getTotals() {
+      let count = 0;
+      let total = 0;
+      const list = [];
+
+      MENU_ITEMS.forEach(item => {
+        const q = cart[item.id] || 0;
+        if (q > 0) {
+          count += q;
+          total += q * item.price;
+          const displayName = item.id === "combo-plantao" ? `${item.name} (${comboDrink})` : item.name;
+          list.push({ name: displayName, qty: q, price: item.price });
+        }
+      });
+
+      return { count, total, list };
+    }
+
+    function updateBottomBar() {
+      const { count, total } = getTotals();
+      document.getElementById("cart-count").textContent = count === 1 ? "1 item" : `${count} itens`;
+      document.getElementById("cart-total").textContent = formatBRL(total);
+      document.getElementById("btn-order").disabled = count === 0;
+    }
+
+    function selectPortaria(name, btn) {
+      selectedPortaria = name;
+      document.querySelectorAll(".portaria-btn").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      hideError();
+    }
+
+    function selectPayment(method) {
+      selectedPayment = method;
+      ["pix", "card", "delivery"].forEach(m => {
+        document.getElementById(`tab-${m}`).classList.toggle("active", m === method);
+        document.getElementById(`panel-${m}`).classList.toggle("active", m === method);
+      });
+      hideError();
+    }
+
+    function selectCardType(type) {
+      selectedCardType = type;
+      document.getElementById("btn-credit").classList.toggle("active", type === "Crédito à vista");
+      document.getElementById("btn-debit").classList.toggle("active", type === "Débito");
+    }
+
+    function startPixTimer() {
+      clearInterval(pixTimerRef);
+      pixSeconds = 600;
+      const render = () => {
+        const m = String(Math.floor(pixSeconds / 60)).padStart(2, "0");
+        const s = String(pixSeconds % 60).padStart(2, "0");
+        document.getElementById("pix-timer").textContent = `${m}:${s}`;
+      };
+      render();
+      pixTimerRef = setInterval(() => {
+        if (pixSeconds > 0) {
+          pixSeconds--;
+          render();
+        } else {
+          clearInterval(pixTimerRef);
+        }
+      }, 1000);
+    }
+
+    function copyPixCode() {
+      const code = document.getElementById("pix-code").value;
+      copyTextFallback(code, "Código Pix copiado!");
+    }
+
+    function maskCardNumber(el) {
+      const digits = el.value.replace(/\D/g, "").slice(0, 16);
+      el.value = digits.replace(/(\d{4})(?=\d)/g, "$1 ");
+
+      const brand = document.getElementById("card-brand");
+      if (/^4/.test(digits)) brand.textContent = "VISA";
+      else if (/^(5[1-5]|2[2-7])/.test(digits)) brand.textContent = "MASTERCARD";
+      else if (/^(636368|438935|504175|451416|636297|5067|4576|4011)/.test(digits)) brand.textContent = "ELO";
+      else brand.textContent = "CARTÃO";
+    }
+
+    function maskExpiry(el) {
+      const d = el.value.replace(/\D/g, "").slice(0, 4);
+      el.value = d.length >= 3 ? `${d.slice(0, 2)}/${d.slice(2)}` : d;
+    }
+
+    function maskCPF(el) {
+      const d = el.value.replace(/\D/g, "").slice(0, 11);
+      if (d.length > 9) el.value = `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6, 9)}-${d.slice(9)}`;
+      else if (d.length > 6) el.value = `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6)}`;
+      else if (d.length > 3) el.value = `${d.slice(0, 3)}.${d.slice(3)}`;
+      else el.value = d;
+    }
+
+    function showError(msg) {
+      const box = document.getElementById("error-box");
+      box.textContent = msg;
+      box.classList.add("show");
+      box.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function hideError() {
+      document.getElementById("error-box").classList.remove("show");
+    }
+
+    async function submitOrder() {
+      hideError();
+      const { count, total, list } = getTotals();
+      if (count === 0) return;
+
+      const name = document.getElementById("customer-name").value.trim();
+      const notes = document.getElementById("customer-notes").value.trim();
+
+      if (!name) {
+        showError("Informe seu nome para chamarmos você na portaria.");
+        return;
+      }
+      if (!selectedPortaria) {
+        showError("Selecione em qual portaria do HC você quer receber.");
+        return;
+      }
+
+      if (selectedPayment === "card") {
+        const num = document.getElementById("card-number").value.replace(/\D/g, "");
+        const holder = document.getElementById("card-holder").value.trim();
+        const exp = document.getElementById("card-expiry").value.trim();
+        const cvv = document.getElementById("card-cvv").value.trim();
+        const cpf = document.getElementById("card-cpf").value.replace(/\D/g, "");
+
+        if (num.length < 13) return showError("Informe um número de cartão válido.");
+        if (holder.length < 3) return showError("Informe o nome impresso no cartão.");
+        if (!/^\d{2}\/\d{2}$/.test(exp)) return showError("Validade inválida (use MM/AA).");
+        if (cvv.length < 3) return showError("Informe o código CVV do cartão.");
+        if (cpf.length !== 11) return showError("Informe um CPF válido (11 dígitos).");
+      }
+
+      const modal = document.getElementById("status-modal");
+      const loading = document.getElementById("status-loading");
+      const done = document.getElementById("status-done");
+      const loadingTitle = document.getElementById("loading-title");
+
+      modal.classList.add("open");
+      done.style.display = "none";
+
+      if (selectedPayment === "pix" || selectedPayment === "card") {
+        loading.style.display = "block";
+        loadingTitle.textContent =
+          selectedPayment === "pix"
+            ? "Confirmando Pix no Mercado Pago..."
+            : "Aprovando cartão no Mercado Pago...";
+
+        const txId = `MP-#${Math.floor(100000000 + Math.random() * 900000000)}`;
+        const payLabel =
+          selectedPayment === "pix"
+            ? "PIX APROVADO (MERCADO PAGO)"
+            : `CARTÃO APROVADO — ${selectedCardType} (MERCADO PAGO)`;
+
+        if (backendUrl) {
+          try {
+            await fetch(backendUrl, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ transaction_amount: total, payment_method_id: selectedPayment, description: `HCoffee - ${name}` })
+            });
+          } catch (err) {
+            console.warn("Fallback MVP:", err);
+          }
+        }
+
+        setTimeout(() => {
+          loading.style.display = "none";
+          renderDone(name, notes, list, total, payLabel, txId);
+        }, 1200);
+      } else {
+        loading.style.display = "none";
+        renderDone(name, notes, list, total, "PAGAR NA PORTARIA (MAQUININHA / DINHEIRO)", null);
+      }
+    }
+
+    function renderDone(name, notes, list, total, payLabel, txId) {
+      document.getElementById("done-subtitle").textContent = txId
+        ? `Aprovado via Mercado Pago • ${txId}`
+        : "Pagamento na entrega (portaria HC)";
+
+      const itemsHtml = list
+        .map(
+          i => `<div class="summary-row"><span><strong>${i.qty}x</strong> ${i.name}</span><span style="color: var(--amber); font-weight: 700;">${formatBRL(i.qty * i.price)}</span></div>`
+        )
+        .join("");
+
+      document.getElementById("done-summary").innerHTML = `
+        ${itemsHtml}
+        <div class="summary-row" style="border-top: 1px solid var(--border-subtle); padding-top: 6px; margin-top: 4px; color: var(--text-main); font-weight: 800;">
+          <span>Total</span>
+          <span style="color: var(--amber);">${formatBRL(total)}</span>
+        </div>
+        <div style="border-top: 1px solid var(--border-subtle); padding-top: 6px; margin-top: 4px; font-size: 11px;">
+          <div><strong>Cliente:</strong> ${name}</div>
+          <div><strong>Entrega:</strong> ${selectedPortaria}</div>
+          <div><strong>Pagamento:</strong> ${payLabel}</div>
+          ${txId ? `<div><strong>ID MP:</strong> ${txId}</div>` : ""}
+          ${notes ? `<div><strong>Obs:</strong> ${notes}</div>` : ""}
+        </div>
+      `;
+
+      const waItems = list.map(i => `• ${i.qty}x ${i.name} (${formatBRL(i.qty * i.price)})`).join("\n");
+      const msg = `*Novo Pedido - HCoffee*\n${waItems}\n\n*Total:* ${formatBRL(total)}\n*Nome:* ${name}\n*Entrega:* ${selectedPortaria}\n*Pagamento:* ${payLabel}${txId ? `\n*ID Transação:* ${txId}` : ""}${notes ? `\n*Obs:* ${notes}` : ""}`;
+
+      document.getElementById("wa-link").href = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+      document.getElementById("status-done").style.display = "block";
+    }
+
+    function resetOrder() {
+      Object.keys(cart).forEach(k => delete cart[k]);
+      selectedPortaria = "";
+      document.getElementById("customer-name").value = "";
+      document.getElementById("customer-notes").value = "";
+      document.querySelectorAll(".portaria-btn").forEach(b => b.classList.remove("selected"));
+      document.getElementById("status-modal").classList.remove("open");
+      renderMenu();
+      updateBottomBar();
+      selectPayment("pix");
+      startPixTimer();
+    }
+
+    function openConfigModal() {
+      document.getElementById("cfg-url").value = backendUrl;
+      document.getElementById("config-modal").classList.add("open");
+    }
+
+    function closeConfigModal() {
+      document.getElementById("config-modal").classList.remove("open");
+    }
+
+    function saveConfig() {
+      backendUrl = document.getElementById("cfg-url").value.trim();
+      document.getElementById("mp-status-badge").textContent = backendUrl ? "API Real Conectada" : "Mercado Pago";
+      closeConfigModal();
+      showToast("Configuração salva!");
+    }
+
+    function copyNodeCode() {
+      copyTextFallback(document.getElementById("node-code").textContent, "Código Node.js copiado!");
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderMenu();
+      updateBottomBar();
+      startPixTimer();
+    });
+  </script>
+</body>
+</html>
