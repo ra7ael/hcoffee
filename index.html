@@ -6,30 +6,33 @@
   <title>HCoffee 24H — Café na Hora</title>
   <style>
     /* ============================================================
-       RESET & DESIGN TOKENS (VERMELHO FERRARI / NESPRESSO OBSIDIAN)
+       RESET & DESIGN TOKENS (CLARO GELO / CINZA + VERMELHO + CAFÉ)
     ============================================================ */
     :root {
-      --bg-main: #0f0f11;
-      --bg-card: #18181c;
-      --bg-card-elevated: #222228;
-      --bg-input: #121215;
-      --border-subtle: #2b2b33;
-      --border-focus: #e60000;
-      --accent: #e60000;
+      --bg-outer: #e5e8ec;
+      --bg-main: #f4f6f8;
+      --bg-card: #ffffff;
+      --bg-card-elevated: #f1f3f5;
+      --bg-input: #f8f9fa;
+      --border-subtle: #e2e5ea;
+      --border-focus: #dc0000;
+      --accent: #dc0000;
       --accent-dark: #b30000;
-      --accent-soft: rgba(230, 0, 0, 0.14);
-      --text-main: #f8f8fa;
-      --text-muted: #a1a1aa;
-      --text-dim: #71717a;
-      --emerald: #10b981;
-      --emerald-soft: rgba(16, 185, 129, 0.14);
-      --sky: #38bdf8;
-      --sky-soft: rgba(56, 189, 248, 0.14);
-      --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.14);
+      --accent-soft: rgba(220, 0, 0, 0.08);
+      --coffee-brown: #6f4e37;
+      --text-main: #181a1d;
+      --text-muted: #5c636e;
+      --text-dim: #8b929d;
+      --emerald: #059669;
+      --emerald-soft: rgba(16, 185, 129, 0.12);
+      --sky: #0284c7;
+      --sky-soft: rgba(2, 132, 199, 0.1);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.09);
       --radius-lg: 18px;
       --radius-md: 12px;
       --radius-sm: 8px;
+      --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.04);
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
@@ -42,7 +45,7 @@
     }
 
     html, body {
-      background-color: #08080a;
+      background-color: var(--bg-outer);
       color: var(--text-main);
       font-family: var(--font-sans);
       line-height: 1.4;
@@ -55,11 +58,11 @@
       margin: 0 auto;
       min-height: 100vh;
       background-color: var(--bg-main);
-      border-left: 1px solid #1f1f24;
-      border-right: 1px solid #1f1f24;
+      border-left: 1px solid #d7dbe0;
+      border-right: 1px solid #d7dbe0;
       padding-bottom: 108px;
       position: relative;
-      box-shadow: 0 0 40px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 0 35px rgba(0, 0, 0, 0.08);
     }
 
     /* ============================================================
@@ -69,7 +72,7 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background-color: rgba(15, 15, 17, 0.94);
+      background-color: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-subtle);
@@ -86,24 +89,40 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       min-width: 0;
     }
 
+    /* Logo 24H + coffee em marrom dentro da logo */
     .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: #ffffff;
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background-color: #ffffff;
+      border: 2px solid var(--accent);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-weight: 900;
-      font-size: 13px;
-      letter-spacing: -0.03em;
+      line-height: 1;
       flex-shrink: 0;
-      box-shadow: 0 4px 14px rgba(230, 0, 0, 0.4);
+      box-shadow: 0 4px 12px rgba(220, 0, 0, 0.14);
+    }
+
+    .brand-logo .logo-24h {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: -0.04em;
+    }
+
+    .brand-logo .logo-coffee {
+      font-size: 8.5px;
+      font-weight: 800;
+      color: var(--coffee-brown);
+      text-transform: lowercase;
+      letter-spacing: 0.03em;
+      margin-top: 2px;
     }
 
     .brand-text h1 {
@@ -120,7 +139,7 @@
     }
 
     .brand-text p {
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--text-muted);
       margin-top: 2px;
       white-space: nowrap;
@@ -132,7 +151,7 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background-color: var(--bg-card);
+      background-color: var(--bg-card-elevated);
       border: 1px solid var(--border-subtle);
       color: var(--text-muted);
       display: flex;
@@ -154,12 +173,12 @@
       align-items: center;
       gap: 7px;
       background-color: var(--emerald-soft);
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      border: 1px solid rgba(5, 150, 105, 0.28);
       border-radius: 999px;
       padding: 4px 10px;
       font-size: 11px;
-      font-weight: 600;
-      color: #6ee7b7;
+      font-weight: 700;
+      color: var(--emerald);
     }
 
     .pulse-dot {
@@ -200,7 +219,7 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--accent);
+      color: var(--text-main);
       margin-bottom: 10px;
       display: flex;
       align-items: center;
@@ -210,10 +229,10 @@
     .section-title span.tag {
       font-size: 10px;
       background-color: var(--accent-soft);
-      color: #ff4d4d;
+      color: var(--accent);
       padding: 2px 8px;
       border-radius: 999px;
-      border: 1px solid rgba(230, 0, 0, 0.35);
+      border: 1px solid rgba(220, 0, 0, 0.22);
       text-transform: none;
       letter-spacing: 0;
     }
@@ -232,12 +251,13 @@
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
       padding: 13px;
+      box-shadow: var(--shadow-card);
       transition: border-color 0.2s ease;
     }
 
     .menu-card.highlight {
-      background: linear-gradient(145deg, rgba(230, 0, 0, 0.16), var(--bg-card) 55%);
-      border-color: rgba(230, 0, 0, 0.55);
+      background: linear-gradient(145deg, rgba(220, 0, 0, 0.05), #ffffff 55%);
+      border-color: rgba(220, 0, 0, 0.45);
     }
 
     .card-row {
@@ -269,7 +289,7 @@
 
     .menu-card.highlight .item-emoji {
       background-color: var(--accent-soft);
-      border-color: rgba(230, 0, 0, 0.45);
+      border-color: rgba(220, 0, 0, 0.28);
     }
 
     .item-text h3 {
@@ -289,7 +309,7 @@
     .item-price {
       font-size: 14.5px;
       font-weight: 800;
-      color: #ff4d4d;
+      color: var(--accent);
       margin-top: 6px;
     }
 
@@ -305,7 +325,8 @@
     }
 
     .qty-control.has-qty {
-      border-color: rgba(230, 0, 0, 0.7);
+      border-color: var(--accent);
+      background-color: #fff5f5;
     }
 
     .qty-btn {
@@ -327,7 +348,7 @@
     }
 
     .qty-btn.plus {
-      color: #ff4d4d;
+      color: var(--accent);
     }
 
     .qty-value {
@@ -339,14 +360,14 @@
     }
 
     .qty-control.has-qty .qty-value {
-      color: #ff4d4d;
+      color: var(--accent);
     }
 
     /* Seletor de Bebida no Combo Plantão */
     .combo-drinks {
       margin-top: 12px;
       padding-top: 10px;
-      border-top: 1px solid rgba(230, 0, 0, 0.22);
+      border-top: 1px solid rgba(220, 0, 0, 0.14);
     }
 
     .combo-drinks-label {
@@ -368,7 +389,7 @@
       font-size: 11px;
       font-weight: 700;
       border-radius: 999px;
-      background-color: var(--bg-input);
+      background-color: var(--bg-card-elevated);
       border: 1px solid var(--border-subtle);
       color: var(--text-muted);
       cursor: pointer;
@@ -392,6 +413,7 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
+      box-shadow: var(--shadow-card);
     }
 
     .field-group label {
@@ -417,6 +439,7 @@
 
     .field-input:focus, .field-textarea:focus {
       border-color: var(--accent);
+      background-color: #ffffff;
     }
 
     .field-input::placeholder, .field-textarea::placeholder {
@@ -460,7 +483,7 @@
     .portaria-btn.selected {
       border-color: var(--accent);
       background-color: var(--accent-soft);
-      color: #ffffff;
+      color: var(--text-main);
     }
 
     .portaria-btn.selected .radio-circle {
@@ -484,7 +507,7 @@
       font-weight: 700;
       color: var(--sky);
       background-color: var(--sky-soft);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border: 1px solid rgba(2, 132, 199, 0.28);
       padding: 2px 8px;
       border-radius: 999px;
       text-transform: none;
@@ -530,8 +553,8 @@
     }
 
     .pay-option.active .sub-badge {
-      background-color: rgba(16, 185, 129, 0.2);
-      color: #6ee7b7;
+      background-color: var(--emerald-soft);
+      color: var(--emerald);
     }
 
     .pay-panel {
@@ -560,7 +583,7 @@
     .pix-timer {
       font-family: var(--font-mono);
       background-color: var(--accent-soft);
-      color: #ff4d4d;
+      color: var(--accent);
       padding: 3px 8px;
       border-radius: 6px;
       font-size: 11px;
@@ -573,11 +596,12 @@
       height: 200px;
       padding: 10px;
       border-radius: 14px;
+      border: 1px solid var(--border-subtle);
       margin: 0 auto 12px auto;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
     }
 
     .qr-code-svg {
@@ -597,7 +621,7 @@
     .pix-code-input {
       flex: 1;
       min-width: 0;
-      background-color: var(--bg-card);
+      background-color: #ffffff;
       border: 1px solid var(--border-subtle);
       border-radius: 8px;
       padding: 9px 10px;
@@ -609,7 +633,7 @@
 
     .btn-copy {
       background-color: var(--sky);
-      color: var(--bg-main);
+      color: #ffffff;
       border: none;
       border-radius: 8px;
       padding: 0 12px;
@@ -651,7 +675,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
-      background-color: var(--bg-card);
+      background-color: var(--bg-card-elevated);
       padding: 4px;
       border-radius: 10px;
       margin-bottom: 12px;
@@ -676,8 +700,8 @@
     .error-banner {
       display: none;
       background-color: var(--danger-soft);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #fca5a5;
+      border: 1px solid rgba(220, 38, 38, 0.35);
+      color: var(--danger);
       font-size: 12px;
       font-weight: 600;
       padding: 10px 12px;
@@ -698,7 +722,7 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 440px;
-      background-color: rgba(18, 18, 21, 0.96);
+      background-color: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-top: 1px solid var(--border-subtle);
@@ -708,6 +732,7 @@
       justify-content: space-between;
       gap: 12px;
       z-index: 40;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.05);
     }
 
     .cart-summary {
@@ -723,7 +748,7 @@
     .cart-summary strong {
       font-size: 18px;
       font-weight: 900;
-      color: #ffffff;
+      color: var(--text-main);
     }
 
     .btn-order {
@@ -737,7 +762,7 @@
       font-size: 14px;
       font-weight: 900;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(230, 0, 0, 0.4);
+      box-shadow: 0 6px 16px rgba(220, 0, 0, 0.28);
       transition: transform 0.1s ease, opacity 0.2s ease;
     }
 
@@ -746,7 +771,7 @@
     }
 
     .btn-order:disabled {
-      opacity: 0.45;
+      opacity: 0.4;
       cursor: not-allowed;
       box-shadow: none;
     }
@@ -758,7 +783,7 @@
       position: fixed;
       inset: 0;
       z-index: 60;
-      background-color: rgba(0, 0, 0, 0.82);
+      background-color: rgba(15, 23, 42, 0.55);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
@@ -775,11 +800,11 @@
       max-width: 400px;
       max-height: 90vh;
       overflow-y: auto;
-      background-color: var(--bg-card);
+      background-color: #ffffff;
       border: 1px solid var(--border-subtle);
       border-radius: 22px;
       padding: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.18);
     }
 
     .modal-header {
@@ -811,7 +836,7 @@
     .spinner {
       width: 46px;
       height: 46px;
-      border: 4px solid rgba(230, 0, 0, 0.2);
+      border: 4px solid rgba(220, 0, 0, 0.15);
       border-top-color: var(--accent);
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
@@ -865,7 +890,7 @@
       padding: 13px;
       border-radius: 14px;
       background-color: var(--emerald);
-      color: #062118;
+      color: #ffffff;
       font-size: 14px;
       font-weight: 900;
       text-decoration: none;
@@ -885,13 +910,13 @@
     }
 
     .code-block {
-      background-color: var(--bg-input);
+      background-color: #181a1d;
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
       padding: 10px;
       font-family: var(--font-mono);
       font-size: 10.5px;
-      color: #d4d4d8;
+      color: #e2e8f0;
       overflow-x: auto;
       line-height: 1.45;
       white-space: pre;
@@ -904,15 +929,15 @@
       top: 72px;
       left: 50%;
       transform: translateX(-50%);
-      background-color: #ffffff;
-      color: #0f0f11;
+      background-color: #181a1d;
+      color: #ffffff;
       padding: 8px 16px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 800;
       z-index: 90;
       display: none;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
     }
 
     .toast.show {
@@ -927,7 +952,10 @@
     <header class="header">
       <div class="header-top">
         <div class="brand">
-          <div class="brand-logo" aria-hidden="true">24H</div>
+          <div class="brand-logo" aria-label="24H coffee">
+            <span class="logo-24h">24H</span>
+            <span class="logo-coffee">coffee</span>
+          </div>
           <div class="brand-text">
             <h1>HCoffee <span>24H</span></h1>
             <p>Café na Hora • Delivery Express</p>
@@ -1036,7 +1064,7 @@
             <div class="qr-wrapper">
               <svg class="qr-code-svg" width="180" height="180" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR Code Pix Mercado Pago">
                 <rect width="36" height="36" fill="#ffffff" />
-                <path fill="#0f0f11" d="M2 2h10v10H2V2zm2 2v6h6V4H4zm2 2h2v2H6V6zm18-4h10v10H24V2zm2 2v6h6V4h-6zm2 2h2v2h-2V6zM2 24h10v10H2V24zm2 2v6h6v-6H4zm2 2h2v2H6v-2zm8-26h2v4h-2V2zm4 2h2v6h-2V4zm-4 6h4v2h-4v-2zm6 2h2v4h-2v-4zM4 14h4v2H4v-2zm6 2h4v4h-4v-4zm6-2h2v6h-2v-6zm6 2h4v2h-4v-2zm6-2h4v4h-4v-4zM4 18h4v4H4v-4zm10 4h4v2h-4v-2zm6 0h4v4h-4v-4zm6 2h6v2h-6v-2zm-12 4h2v6h-2v-6zm4 2h4v4h-4v-4zm6-2h2v4h-2v-4zm4 2h4v4h-4v-4z" />
+                <path fill="#181a1d" d="M2 2h10v10H2V2zm2 2v6h6V4H4zm2 2h2v2H6V6zm18-4h10v10H24V2zm2 2v6h6V4h-6zm2 2h2v2h-2V6zM2 24h10v10H2V24zm2 2v6h6v-6H4zm2 2h2v2H6v-2zm8-26h2v4h-2V2zm4 2h2v6h-2V4zm-4 6h4v2h-4v-2zm6 2h2v4h-2v-4zM4 14h4v2H4v-2zm6 2h4v4h-4v-4zm6-2h2v6h-2v-6zm6 2h4v2h-4v-2zm6-2h4v4h-4v-4zM4 18h4v4H4v-4zm10 4h4v2h-4v-2zm6 0h4v4h-4v-4zm6 2h6v2h-6v-2zm-12 4h2v6h-2v-6zm4 2h4v4h-4v-4zm6-2h2v4h-2v-4zm4 2h4v4h-4v-4z" />
               </svg>
             </div>
 
@@ -1184,7 +1212,6 @@ app.listen(process.env.PORT || 8080);</div>
   <div id="toast" class="toast">Copiado!</div>
 
   <script>
-    // Substitua pelo número real do seu WhatsApp Business (DDI + DDD + Número)
     const STORE_WHATSAPP = "5541995194485";
 
     const MENU_ITEMS = [
@@ -1534,7 +1561,7 @@ app.listen(process.env.PORT || 8080);</div>
 
       const itemsHtml = list
         .map(
-          i => `<div class="summary-row"><span><strong>${i.qty}x</strong> ${i.name}</span><span style="color: #ff4d4d; font-weight: 700;">${formatBRL(i.qty * i.price)}</span></div>`
+          i => `<div class="summary-row"><span><strong>${i.qty}x</strong> ${i.name}</span><span style="color: var(--accent); font-weight: 700;">${formatBRL(i.qty * i.price)}</span></div>`
         )
         .join("");
 
@@ -1542,7 +1569,7 @@ app.listen(process.env.PORT || 8080);</div>
         ${itemsHtml}
         <div class="summary-row" style="border-top: 1px solid var(--border-subtle); padding-top: 6px; margin-top: 4px; color: var(--text-main); font-weight: 800;">
           <span>Total</span>
-          <span style="color: #ff4d4d;">${formatBRL(total)}</span>
+          <span style="color: var(--accent);">${formatBRL(total)}</span>
         </div>
         <div style="border-top: 1px solid var(--border-subtle); padding-top: 6px; margin-top: 4px; font-size: 11px;">
           <div><strong>Cliente:</strong> ${name}</div>
