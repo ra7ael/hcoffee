@@ -6,34 +6,39 @@
   <title>HCoffee 24H — Café na Hora</title>
   <style>
     /* ============================================================
-       RESET & DESIGN TOKENS (CLARO GELO / CINZA + VERMELHO + CAFÉ)
+       RESET & DESIGN TOKENS — IDENTIDADE HCOFFEE 24H
+       Paleta: Espresso, Café, Caramelo, Creme, Areia, Oliva
     ============================================================ */
     :root {
-      --bg-outer: #e5e8ec;
-      --bg-main: #f4f6f8;
-      --bg-card: #ffffff;
-      --bg-card-elevated: #f1f3f5;
-      --bg-input: #f8f9fa;
-      --border-subtle: #e2e5ea;
-      --border-focus: #dc0000;
-      --accent: #dc0000;
-      --accent-dark: #b30000;
-      --accent-soft: rgba(220, 0, 0, 0.08);
-      --coffee-brown: #6f4e37;
-      --text-main: #181a1d;
-      --text-muted: #5c636e;
-      --text-dim: #8b929d;
-      --emerald: #059669;
-      --emerald-soft: rgba(16, 185, 129, 0.12);
+      --espresso: #26211f;
+      --cafe: #49352b;
+      --caramelo: #c0925e;
+      --caramelo-dark: #a67a48;
+      --creme: #f3ede4;
+      --creme-light: #faf6f0;
+      --areia: #ded2c3;
+      --areia-soft: #ebe2d6;
+      --oliva: #526b56;
+      --oliva-soft: rgba(82, 107, 86, 0.14);
+      --danger: #b91c1c;
+      --danger-soft: rgba(185, 28, 28, 0.1);
       --sky: #0284c7;
       --sky-soft: rgba(2, 132, 199, 0.1);
-      --danger: #dc2626;
-      --danger-soft: rgba(220, 38, 38, 0.09);
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-      --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.04);
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+      --bg-outer: #26211f;
+      --bg-main: var(--creme);
+      --bg-card: var(--creme-light);
+      --bg-input: #ffffff;
+      --border-subtle: var(--areia);
+      --text-main: var(--espresso);
+      --text-muted: #6e5e53;
+      --text-dim: #9a8b7e;
+
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 4px 16px rgba(38, 33, 31, 0.05);
+      --font-sans: "Manrope", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
@@ -58,25 +63,24 @@
       margin: 0 auto;
       min-height: 100vh;
       background-color: var(--bg-main);
-      border-left: 1px solid #d7dbe0;
-      border-right: 1px solid #d7dbe0;
-      padding-bottom: 108px;
+      padding-bottom: 112px;
       position: relative;
-      box-shadow: 0 0 35px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.45);
+      overflow-x: hidden;
     }
 
     /* ============================================================
-       CABEÇALHO FIXO
+       CABEÇALHO
     ============================================================ */
     .header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background-color: rgba(255, 255, 255, 0.94);
+      background-color: rgba(243, 237, 228, 0.94);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 12px 16px;
+      padding: 14px 16px 12px 16px;
+      border-bottom: 1px solid rgba(222, 210, 195, 0.7);
     }
 
     .header-top {
@@ -89,57 +93,41 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       min-width: 0;
     }
 
-    /* Logo 24H + coffee em marrom dentro da logo */
-    .brand-logo {
-      width: 48px;
-      height: 48px;
-      border-radius: 13px;
-      background-color: #ffffff;
-      border: 2px solid var(--accent);
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      line-height: 1;
+    }
+
+    .brand-divider {
+      width: 1.5px;
+      height: 30px;
+      background-color: var(--areia);
       flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(220, 0, 0, 0.14);
-    }
-
-    .brand-logo .logo-24h {
-      font-size: 16px;
-      font-weight: 900;
-      color: var(--accent);
-      letter-spacing: -0.04em;
-    }
-
-    .brand-logo .logo-coffee {
-      font-size: 8.5px;
-      font-weight: 800;
-      color: var(--coffee-brown);
-      text-transform: lowercase;
-      letter-spacing: 0.03em;
-      margin-top: 2px;
     }
 
     .brand-text h1 {
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      color: var(--text-main);
-      line-height: 1.1;
+      color: var(--espresso);
+      line-height: 1.05;
     }
 
     .brand-text h1 span {
-      color: var(--accent);
-      font-weight: 900;
+      color: var(--caramelo);
+      font-weight: 800;
     }
 
     .brand-text p {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-muted);
       margin-top: 2px;
       white-space: nowrap;
@@ -148,12 +136,12 @@
     }
 
     .btn-gear {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      background-color: var(--bg-card-elevated);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
+      background-color: var(--creme-light);
+      border: 1px solid var(--areia);
+      color: var(--cafe);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -163,8 +151,8 @@
     }
 
     .btn-gear:hover, .btn-gear:active {
-      border-color: var(--accent);
-      color: var(--accent);
+      border-color: var(--caramelo);
+      color: var(--espresso);
     }
 
     .status-bar {
@@ -172,13 +160,13 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      background-color: var(--emerald-soft);
-      border: 1px solid rgba(5, 150, 105, 0.28);
+      background-color: var(--oliva-soft);
+      border: 1px solid rgba(82, 107, 86, 0.25);
       border-radius: 999px;
-      padding: 4px 10px;
+      padding: 5px 11px;
       font-size: 11px;
       font-weight: 700;
-      color: var(--emerald);
+      color: var(--oliva);
     }
 
     .pulse-dot {
@@ -186,7 +174,7 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background-color: var(--emerald);
+      background-color: var(--oliva);
       flex-shrink: 0;
     }
 
@@ -195,13 +183,13 @@
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      background-color: var(--emerald);
+      background-color: var(--oliva);
       animation: pulseRing 1.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
     }
 
     @keyframes pulseRing {
       0% { transform: scale(1); opacity: 0.85; }
-      100% { transform: scale(2.6); opacity: 0; }
+      100% { transform: scale(2.4); opacity: 0; }
     }
 
     /* ============================================================
@@ -218,8 +206,8 @@
       font-size: 12px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-main);
+      letter-spacing: 0.06em;
+      color: var(--espresso);
       margin-bottom: 10px;
       display: flex;
       align-items: center;
@@ -227,14 +215,15 @@
     }
 
     .section-title span.tag {
-      font-size: 10px;
-      background-color: var(--accent-soft);
-      color: var(--accent);
-      padding: 2px 8px;
+      font-size: 10.5px;
+      background-color: var(--areia-soft);
+      color: var(--cafe);
+      padding: 3px 9px;
       border-radius: 999px;
-      border: 1px solid rgba(220, 0, 0, 0.22);
+      border: 1px solid var(--areia);
       text-transform: none;
       letter-spacing: 0;
+      font-weight: 700;
     }
 
     .items-list {
@@ -256,8 +245,8 @@
     }
 
     .menu-card.highlight {
-      background: linear-gradient(145deg, rgba(220, 0, 0, 0.05), #ffffff 55%);
-      border-color: rgba(220, 0, 0, 0.45);
+      padding: 15px;
+      border-color: var(--areia);
     }
 
     .card-row {
@@ -270,33 +259,42 @@
     .card-info {
       display: flex;
       align-items: flex-start;
-      gap: 11px;
+      gap: 12px;
       min-width: 0;
     }
 
     .item-emoji {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background-color: var(--bg-card-elevated);
-      border: 1px solid var(--border-subtle);
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background-color: var(--areia-soft);
+      border: 1px solid var(--areia);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 22px;
       flex-shrink: 0;
     }
 
     .menu-card.highlight .item-emoji {
-      background-color: var(--accent-soft);
-      border-color: rgba(220, 0, 0, 0.28);
+      width: 66px;
+      height: 66px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #49352b, #26211f);
+      border: none;
+      font-size: 30px;
+      box-shadow: 0 6px 14px rgba(38, 33, 31, 0.2);
     }
 
     .item-text h3 {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-main);
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--espresso);
       line-height: 1.25;
+    }
+
+    .menu-card.highlight .item-text h3 {
+      font-size: 16px;
     }
 
     .item-text p {
@@ -307,99 +305,105 @@
     }
 
     .item-price {
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 800;
-      color: var(--accent);
+      color: var(--cafe);
       margin-top: 6px;
     }
 
-    /* Controles - 0 + */
+    .menu-card.highlight .item-price {
+      font-size: 18px;
+      color: var(--espresso);
+    }
+
+    /* Controles - 0 + em estilo Creme/Areia */
     .qty-control {
       display: flex;
       align-items: center;
-      background-color: var(--bg-input);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      overflow: hidden;
+      background-color: var(--areia-soft);
+      border: 1px solid var(--areia);
+      border-radius: 999px;
+      padding: 2px;
       flex-shrink: 0;
     }
 
     .qty-control.has-qty {
-      border-color: var(--accent);
-      background-color: #fff5f5;
+      background-color: var(--espresso);
+      border-color: var(--espresso);
     }
 
     .qty-btn {
-      width: 30px;
-      height: 32px;
+      width: 28px;
+      height: 28px;
       background: transparent;
       border: none;
-      color: var(--text-main);
+      color: var(--espresso);
       font-size: 16px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      border-radius: 50%;
+    }
+
+    .qty-control.has-qty .qty-btn {
+      color: var(--creme);
     }
 
     .qty-btn:active {
-      background-color: var(--bg-card-elevated);
-    }
-
-    .qty-btn.plus {
-      color: var(--accent);
+      background-color: rgba(192, 146, 94, 0.25);
     }
 
     .qty-value {
-      width: 24px;
+      width: 22px;
       text-align: center;
       font-size: 13px;
       font-weight: 800;
-      color: var(--text-muted);
+      color: var(--espresso);
     }
 
     .qty-control.has-qty .qty-value {
-      color: var(--accent);
+      color: var(--caramelo);
     }
 
     /* Seletor de Bebida no Combo Plantão */
     .combo-drinks {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(220, 0, 0, 0.14);
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--areia);
     }
 
     .combo-drinks-label {
       display: block;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--espresso);
+      margin-bottom: 8px;
     }
 
     .drink-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 7px;
     }
 
     .drink-pill {
-      padding: 6px 10px;
-      font-size: 11px;
+      padding: 7px 12px;
+      font-size: 11.5px;
       font-weight: 700;
       border-radius: 999px;
-      background-color: var(--bg-card-elevated);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
+      background-color: var(--areia-soft);
+      border: 1px solid var(--areia);
+      color: var(--cafe);
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
     .drink-pill.active {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
+      background-color: var(--espresso);
+      border-color: var(--espresso);
+      color: var(--creme-light);
     }
 
     /* ============================================================
@@ -420,29 +424,28 @@
       display: block;
       font-size: 12px;
       font-weight: 700;
-      color: var(--text-main);
+      color: var(--espresso);
       margin-bottom: 6px;
     }
 
-    .field-input, .field-textarea {
+    .field-input {
       width: 100%;
       background-color: var(--bg-input);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--areia);
       border-radius: var(--radius-md);
       padding: 11px 12px;
-      color: var(--text-main);
+      color: var(--espresso);
       font-size: 14px;
       font-family: var(--font-sans);
       outline: none;
       transition: border-color 0.2s ease;
     }
 
-    .field-input:focus, .field-textarea:focus {
-      border-color: var(--accent);
-      background-color: #ffffff;
+    .field-input:focus {
+      border-color: var(--caramelo);
     }
 
-    .field-input::placeholder, .field-textarea::placeholder {
+    .field-input::placeholder {
       color: var(--text-dim);
     }
 
@@ -458,8 +461,8 @@
       padding: 13px 14px;
       border-radius: var(--radius-md);
       background-color: var(--bg-input);
-      border: 1.5px solid var(--border-subtle);
-      color: var(--text-main);
+      border: 1.5px solid var(--areia);
+      color: var(--espresso);
       font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
@@ -473,7 +476,7 @@
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      border: 2px solid var(--text-dim);
+      border: 2px solid var(--areia);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -481,14 +484,14 @@
     }
 
     .portaria-btn.selected {
-      border-color: var(--accent);
-      background-color: var(--accent-soft);
-      color: var(--text-main);
+      border-color: var(--espresso);
+      background-color: var(--areia-soft);
+      font-weight: 700;
     }
 
     .portaria-btn.selected .radio-circle {
-      border-color: var(--accent);
-      background-color: var(--accent);
+      border-color: var(--espresso);
+      background-color: var(--espresso);
     }
 
     .portaria-btn.selected .radio-circle::after {
@@ -496,7 +499,7 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background-color: #ffffff;
+      background-color: var(--caramelo);
     }
 
     /* ============================================================
@@ -507,7 +510,7 @@
       font-weight: 700;
       color: var(--sky);
       background-color: var(--sky-soft);
-      border: 1px solid rgba(2, 132, 199, 0.28);
+      border: 1px solid rgba(2, 132, 199, 0.25);
       padding: 2px 8px;
       border-radius: 999px;
       text-transform: none;
@@ -526,8 +529,8 @@
       padding: 12px 13px;
       border-radius: var(--radius-md);
       background-color: var(--bg-input);
-      border: 1.5px solid var(--border-subtle);
-      color: var(--text-main);
+      border: 1.5px solid var(--areia);
+      color: var(--espresso);
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
@@ -542,19 +545,19 @@
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 999px;
-      background-color: var(--bg-card-elevated);
-      color: var(--text-muted);
+      background-color: var(--areia-soft);
+      color: var(--cafe);
       white-space: nowrap;
     }
 
     .pay-option.active {
-      border-color: var(--accent);
-      background-color: var(--accent-soft);
+      border-color: var(--espresso);
+      background-color: var(--areia-soft);
     }
 
     .pay-option.active .sub-badge {
-      background-color: var(--emerald-soft);
-      color: var(--emerald);
+      background-color: var(--oliva-soft);
+      color: var(--oliva);
     }
 
     .pay-panel {
@@ -563,7 +566,7 @@
       padding: 14px;
       border-radius: var(--radius-md);
       background-color: var(--bg-input);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--areia);
     }
 
     .pay-panel.active {
@@ -577,31 +580,29 @@
       margin-bottom: 12px;
       font-size: 11.5px;
       font-weight: 700;
-      color: var(--sky);
+      color: var(--cafe);
     }
 
     .pix-timer {
       font-family: var(--font-mono);
-      background-color: var(--accent-soft);
-      color: var(--accent);
+      background-color: var(--areia-soft);
+      color: var(--espresso);
       padding: 3px 8px;
       border-radius: 6px;
       font-size: 11px;
     }
 
-    /* QR Code com tamanho estritamente fixo */
     .qr-wrapper {
       background-color: #ffffff;
       width: 200px;
       height: 200px;
       padding: 10px;
       border-radius: 14px;
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--areia);
       margin: 0 auto 12px auto;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
     }
 
     .qr-code-svg {
@@ -621,19 +622,19 @@
     .pix-code-input {
       flex: 1;
       min-width: 0;
-      background-color: #ffffff;
-      border: 1px solid var(--border-subtle);
+      background-color: var(--creme-light);
+      border: 1px solid var(--areia);
       border-radius: 8px;
       padding: 9px 10px;
       font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--sky);
+      color: var(--cafe);
       outline: none;
     }
 
     .btn-copy {
-      background-color: var(--sky);
-      color: #ffffff;
+      background-color: var(--espresso);
+      color: var(--creme-light);
       border: none;
       border-radius: 8px;
       padding: 0 12px;
@@ -655,7 +656,7 @@
       justify-content: space-between;
       margin-bottom: 10px;
       padding-bottom: 8px;
-      border-bottom: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--areia);
       font-size: 11px;
       color: var(--sky);
       font-weight: 700;
@@ -666,8 +667,8 @@
       font-weight: 800;
       padding: 2px 8px;
       border-radius: 6px;
-      background-color: var(--bg-card-elevated);
-      color: var(--text-muted);
+      background-color: var(--areia-soft);
+      color: var(--cafe);
       letter-spacing: 0.04em;
     }
 
@@ -675,7 +676,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
-      background-color: var(--bg-card-elevated);
+      background-color: var(--areia-soft);
       padding: 4px;
       border-radius: 10px;
       margin-bottom: 12px;
@@ -688,19 +689,19 @@
       font-size: 11.5px;
       font-weight: 700;
       background: transparent;
-      color: var(--text-muted);
+      color: var(--cafe);
       cursor: pointer;
     }
 
     .card-type-btn.active {
-      background-color: var(--accent);
-      color: #ffffff;
+      background-color: var(--espresso);
+      color: var(--creme-light);
     }
 
     .error-banner {
       display: none;
       background-color: var(--danger-soft);
-      border: 1px solid rgba(220, 38, 38, 0.35);
+      border: 1px solid rgba(185, 28, 28, 0.3);
       color: var(--danger);
       font-size: 12px;
       font-weight: 600;
@@ -713,57 +714,67 @@
     }
 
     /* ============================================================
-       BARRA INFERIOR FIXA
+       BARRA INFERIOR FLUTUANTE (ESPRESSO + CARAMELO)
     ============================================================ */
-    .bottom-bar {
+    .bottom-bar-wrap {
       position: fixed;
-      bottom: 0;
+      bottom: 12px;
       left: 50%;
       transform: translateX(-50%);
-      width: 100%;
-      max-width: 440px;
-      background-color: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border-subtle);
-      padding: 12px 16px;
+      width: calc(100% - 24px);
+      max-width: 416px;
+      z-index: 40;
+    }
+
+    .bottom-bar {
+      background-color: var(--espresso);
+      border-radius: 999px;
+      padding: 10px 12px 10px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      z-index: 40;
-      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 12px 28px rgba(38, 33, 31, 0.35);
     }
 
     .cart-summary {
       display: flex;
       flex-direction: column;
+      border-right: 1px solid rgba(243, 237, 228, 0.16);
+      padding-right: 14px;
     }
 
     .cart-summary small {
-      font-size: 11px;
-      color: var(--text-muted);
+      font-size: 10.5px;
+      color: var(--areia);
     }
 
     .cart-summary strong {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 900;
-      color: var(--text-main);
+      color: var(--creme-light);
+      line-height: 1.1;
     }
 
     .btn-order {
       flex: 1;
-      max-width: 210px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: #ffffff;
+      background-color: var(--caramelo);
+      color: var(--espresso);
       border: none;
-      border-radius: 14px;
-      padding: 13px 16px;
+      border-radius: 999px;
+      padding: 12px 18px;
       font-size: 14px;
       font-weight: 900;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(220, 0, 0, 0.28);
-      transition: transform 0.1s ease, opacity 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-order:hover {
+      background-color: #cfa26d;
     }
 
     .btn-order:active {
@@ -771,9 +782,8 @@
     }
 
     .btn-order:disabled {
-      opacity: 0.4;
+      opacity: 0.45;
       cursor: not-allowed;
-      box-shadow: none;
     }
 
     /* ============================================================
@@ -783,7 +793,7 @@
       position: fixed;
       inset: 0;
       z-index: 60;
-      background-color: rgba(15, 23, 42, 0.55);
+      background-color: rgba(38, 33, 31, 0.65);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
@@ -800,11 +810,11 @@
       max-width: 400px;
       max-height: 90vh;
       overflow-y: auto;
-      background-color: #ffffff;
-      border: 1px solid var(--border-subtle);
+      background-color: var(--creme-light);
+      border: 1px solid var(--areia);
       border-radius: 22px;
       padding: 20px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
     }
 
     .modal-header {
@@ -813,22 +823,22 @@
       justify-content: space-between;
       margin-bottom: 14px;
       padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--areia);
     }
 
     .modal-header h3 {
       font-size: 15px;
       font-weight: 800;
-      color: var(--text-main);
+      color: var(--espresso);
     }
 
     .btn-close {
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      background-color: var(--bg-card-elevated);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
+      background-color: var(--areia-soft);
+      border: 1px solid var(--areia);
+      color: var(--espresso);
       font-size: 15px;
       cursor: pointer;
     }
@@ -836,8 +846,8 @@
     .spinner {
       width: 46px;
       height: 46px;
-      border: 4px solid rgba(220, 0, 0, 0.15);
-      border-top-color: var(--accent);
+      border: 4px solid rgba(192, 146, 94, 0.25);
+      border-top-color: var(--espresso);
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
       margin: 10px auto 16px auto;
@@ -851,9 +861,9 @@
       width: 54px;
       height: 54px;
       border-radius: 50%;
-      background-color: var(--emerald-soft);
-      border: 2px solid var(--emerald);
-      color: var(--emerald);
+      background-color: var(--oliva-soft);
+      border: 2px solid var(--oliva);
+      color: var(--oliva);
       font-size: 26px;
       display: flex;
       align-items: center;
@@ -862,8 +872,8 @@
     }
 
     .summary-box {
-      background-color: var(--bg-input);
-      border: 1px solid var(--border-subtle);
+      background-color: #ffffff;
+      border: 1px solid var(--areia);
       border-radius: var(--radius-md);
       padding: 12px;
       font-size: 12px;
@@ -888,11 +898,11 @@
       gap: 8px;
       width: 100%;
       padding: 13px;
-      border-radius: 14px;
-      background-color: var(--emerald);
+      border-radius: 999px;
+      background-color: var(--oliva);
       color: #ffffff;
       font-size: 14px;
-      font-weight: 900;
+      font-weight: 800;
       text-decoration: none;
       margin-bottom: 10px;
     }
@@ -900,23 +910,23 @@
     .btn-secondary {
       width: 100%;
       padding: 10px;
-      border-radius: 10px;
+      border-radius: 999px;
       background-color: transparent;
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
+      border: 1px solid var(--areia);
+      color: var(--cafe);
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
     }
 
     .code-block {
-      background-color: #181a1d;
-      border: 1px solid var(--border-subtle);
+      background-color: var(--espresso);
+      border: 1px solid var(--cafe);
       border-radius: 10px;
       padding: 10px;
       font-family: var(--font-mono);
       font-size: 10.5px;
-      color: #e2e8f0;
+      color: var(--creme);
       overflow-x: auto;
       line-height: 1.45;
       white-space: pre;
@@ -929,8 +939,8 @@
       top: 72px;
       left: 50%;
       transform: translateX(-50%);
-      background-color: #181a1d;
-      color: #ffffff;
+      background-color: var(--espresso);
+      color: var(--creme-light);
       padding: 8px 16px;
       border-radius: 999px;
       font-size: 12px;
@@ -948,14 +958,24 @@
 <body>
   <div class="app-shell">
 
-    <!-- 1. CABEÇALHO FIXO -->
+    <!-- 1. CABEÇALHO -->
     <header class="header">
       <div class="header-top">
         <div class="brand">
-          <div class="brand-logo" aria-label="24H coffee">
-            <span class="logo-24h">24H</span>
-            <span class="logo-coffee">coffee</span>
+          <!-- Logo H com xícara e fumaça em caramelo -->
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Fumaça caramelo -->
+              <path d="M29 19C26 14 33 11 29 5" stroke="#C0925E" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M36 18C34 14 39 11 36 7" stroke="#C0925E" stroke-width="2.6" stroke-linecap="round"/>
+              <!-- Letra H estilizada formando xícara -->
+              <path d="M16 22C16 19.8 17.8 18 20 18H23V32H41V18H44C46.2 18 48 19.8 48 22V50C48 52.2 46.2 54 44 54H41V46C38 49 34 50.5 32 50.5C30 50.5 26 49 23 46V54H20C17.8 54 16 52.2 16 50V22Z" fill="#26211F"/>
+              <!-- Bojo da xícara no meio do H -->
+              <path d="M23 36H41C41 42.5 37 46 32 46C27 46 23 42.5 23 36Z" fill="#C0925E"/>
+              <path d="M41 37H43.5C45.5 37 46.5 38.2 46.5 40C46.5 41.8 45.5 43 43.5 43H41" stroke="#26211F" stroke-width="2.5"/>
+            </svg>
           </div>
+          <div class="brand-divider"></div>
           <div class="brand-text">
             <h1>HCoffee <span>24H</span></h1>
             <p>Café na Hora • Delivery Express</p>
@@ -980,7 +1000,7 @@
       <section>
         <div class="section-title">
           <span>Destaque do Plantão</span>
-          <span class="tag">Mais pedido</span>
+          <span class="tag">★ Mais pedido</span>
         </div>
         <div id="featured-list" class="items-list"></div>
       </section>
@@ -1064,7 +1084,7 @@
             <div class="qr-wrapper">
               <svg class="qr-code-svg" width="180" height="180" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR Code Pix Mercado Pago">
                 <rect width="36" height="36" fill="#ffffff" />
-                <path fill="#181a1d" d="M2 2h10v10H2V2zm2 2v6h6V4H4zm2 2h2v2H6V6zm18-4h10v10H24V2zm2 2v6h6V4h-6zm2 2h2v2h-2V6zM2 24h10v10H2V24zm2 2v6h6v-6H4zm2 2h2v2H6v-2zm8-26h2v4h-2V2zm4 2h2v6h-2V4zm-4 6h4v2h-4v-2zm6 2h2v4h-2v-4zM4 14h4v2H4v-2zm6 2h4v4h-4v-4zm6-2h2v6h-2v-6zm6 2h4v2h-4v-2zm6-2h4v4h-4v-4zM4 18h4v4H4v-4zm10 4h4v2h-4v-2zm6 0h4v4h-4v-4zm6 2h6v2h-6v-2zm-12 4h2v6h-2v-6zm4 2h4v4h-4v-4zm6-2h2v4h-2v-4zm4 2h4v4h-4v-4z" />
+                <path fill="#26211F" d="M2 2h10v10H2V2zm2 2v6h6V4H4zm2 2h2v2H6V6zm18-4h10v10H24V2zm2 2v6h6V4h-6zm2 2h2v2h-2V6zM2 24h10v10H2V24zm2 2v6h6v-6H4zm2 2h2v2H6v-2zm8-26h2v4h-2V2zm4 2h2v6h-2V4zm-4 6h4v2h-4v-2zm6 2h2v4h-2v-4zM4 14h4v2H4v-2zm6 2h4v4h-4v-4zm6-2h2v6h-2v-6zm6 2h4v2h-4v-2zm6-2h4v4h-4v-4zM4 18h4v4H4v-4zm10 4h4v2h-4v-2zm6 0h4v4h-4v-4zm6 2h6v2h-6v-2zm-12 4h2v6h-2v-6zm4 2h4v4h-4v-4zm6-2h2v4h-2v-4zm4 2h4v4h-4v-4z" />
               </svg>
             </div>
 
@@ -1126,16 +1146,18 @@
 
     </main>
 
-    <!-- 5. BARRA INFERIOR FIXA -->
-    <footer class="bottom-bar">
-      <div class="cart-summary">
-        <small id="cart-count">0 itens</small>
-        <strong id="cart-total">R$ 0,00</strong>
-      </div>
-      <button id="btn-order" class="btn-order" type="button" disabled onclick="submitOrder()">
-        Pedir agora
-      </button>
-    </footer>
+    <!-- 5. BARRA INFERIOR FLUTUANTE (ESPRESSO + CARAMELO) -->
+    <div class="bottom-bar-wrap">
+      <footer class="bottom-bar">
+        <div class="cart-summary">
+          <small id="cart-count">0 itens</small>
+          <strong id="cart-total">R$ 0,00</strong>
+        </div>
+        <button id="btn-order" class="btn-order" type="button" disabled onclick="submitOrder()">
+          Pedir agora →
+        </button>
+      </footer>
+    </div>
 
   </div>
 
@@ -1144,14 +1166,14 @@
     <div class="modal-card" style="text-align: center;">
       <div id="status-loading" style="display: none; padding: 16px 0;">
         <div class="spinner"></div>
-        <h3 id="loading-title" style="font-size: 15px; font-weight: 800;">Processando via Mercado Pago...</h3>
+        <h3 id="loading-title" style="font-size: 15px; font-weight: 800; color: var(--espresso);">Processando via Mercado Pago...</h3>
         <p style="font-size: 12px; color: var(--text-muted); margin-top: 6px;">Validando pagamento em ambiente seguro.</p>
       </div>
 
       <div id="status-done" style="display: none;">
         <div class="check-circle">✓</div>
-        <h3 id="done-title" style="font-size: 17px; font-weight: 900;">Pedido Confirmado!</h3>
-        <p id="done-subtitle" style="font-size: 12px; color: var(--emerald); font-weight: 700; margin-top: 4px;"></p>
+        <h3 id="done-title" style="font-size: 17px; font-weight: 900; color: var(--espresso);">Pedido Confirmado!</h3>
+        <p id="done-subtitle" style="font-size: 12px; color: var(--oliva); font-weight: 700; margin-top: 4px;"></p>
 
         <div id="done-summary" class="summary-box"></div>
 
@@ -1221,7 +1243,7 @@ app.listen(process.env.PORT || 8080);</div>
         name: "Combo Plantão",
         desc: "Bebida quente à sua escolha + Sanduíche Natural de Frango",
         price: 18.00,
-        emoji: "🔥",
+        emoji: "☕",
         highlight: true,
         options: ["Café Coado Especial", "Espresso Duplo", "Café com Leite Cremoso"]
       },
@@ -1364,7 +1386,7 @@ app.listen(process.env.PORT || 8080);</div>
             <div class="qty-control ${qty > 0 ? "has-qty" : ""}">
               <button type="button" class="qty-btn" onclick="updateQty('${item.id}', -1)" aria-label="Remover">−</button>
               <span class="qty-value">${qty}</span>
-              <button type="button" class="qty-btn plus" onclick="updateQty('${item.id}', 1)" aria-label="Adicionar">+</button>
+              <button type="button" class="qty-btn" onclick="updateQty('${item.id}', 1)" aria-label="Adicionar">+</button>
             </div>
           </div>
           ${optionsHtml}
@@ -1561,17 +1583,17 @@ app.listen(process.env.PORT || 8080);</div>
 
       const itemsHtml = list
         .map(
-          i => `<div class="summary-row"><span><strong>${i.qty}x</strong> ${i.name}</span><span style="color: var(--accent); font-weight: 700;">${formatBRL(i.qty * i.price)}</span></div>`
+          i => `<div class="summary-row"><span><strong>${i.qty}x</strong> ${i.name}</span><span style="color: var(--cafe); font-weight: 700;">${formatBRL(i.qty * i.price)}</span></div>`
         )
         .join("");
 
       document.getElementById("done-summary").innerHTML = `
         ${itemsHtml}
-        <div class="summary-row" style="border-top: 1px solid var(--border-subtle); padding-top: 6px; margin-top: 4px; color: var(--text-main); font-weight: 800;">
+        <div class="summary-row" style="border-top: 1px solid var(--areia); padding-top: 6px; margin-top: 4px; color: var(--espresso); font-weight: 800;">
           <span>Total</span>
-          <span style="color: var(--accent);">${formatBRL(total)}</span>
+          <span style="color: var(--espresso);">${formatBRL(total)}</span>
         </div>
-        <div style="border-top: 1px solid var(--border-subtle); padding-top: 6px; margin-top: 4px; font-size: 11px;">
+        <div style="border-top: 1px solid var(--areia); padding-top: 6px; margin-top: 4px; font-size: 11px;">
           <div><strong>Cliente:</strong> ${name}</div>
           <div><strong>Entrega:</strong> ${selectedPortaria}</div>
           <div><strong>Pagamento:</strong> ${payLabel}</div>
