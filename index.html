@@ -367,7 +367,7 @@
       color: var(--caramelo);
     }
 
-    /* Seletor de Bebida no Combo Plantão */
+    /* Seletor de Bebida / Sabor */
     .combo-drinks {
       margin-top: 14px;
       padding-top: 12px;
@@ -962,15 +962,11 @@
     <header class="header">
       <div class="header-top">
         <div class="brand">
-          <!-- Logo H com xícara e fumaça em caramelo -->
           <div class="brand-icon" aria-hidden="true">
             <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Fumaça caramelo -->
               <path d="M29 19C26 14 33 11 29 5" stroke="#C0925E" stroke-width="3.2" stroke-linecap="round"/>
               <path d="M36 18C34 14 39 11 36 7" stroke="#C0925E" stroke-width="2.6" stroke-linecap="round"/>
-              <!-- Letra H estilizada formando xícara -->
               <path d="M16 22C16 19.8 17.8 18 20 18H23V32H41V18H44C46.2 18 48 19.8 48 22V50C48 52.2 46.2 54 44 54H41V46C38 49 34 50.5 32 50.5C30 50.5 26 49 23 46V54H20C17.8 54 16 52.2 16 50V22Z" fill="#26211F"/>
-              <!-- Bojo da xícara no meio do H -->
               <path d="M23 36H41C41 42.5 37 46 32 46C27 46 23 42.5 23 36Z" fill="#C0925E"/>
               <path d="M41 37H43.5C45.5 37 46.5 38.2 46.5 40C46.5 41.8 45.5 43 43.5 43H41" stroke="#26211F" stroke-width="2.5"/>
             </svg>
@@ -1005,16 +1001,25 @@
         <div id="featured-list" class="items-list"></div>
       </section>
 
-      <!-- CARDÁPIO — BEBIDAS -->
+      <!-- CARDÁPIO — BEBIDAS QUENTES -->
       <section>
         <div class="section-title"><span>Bebidas Quentes</span></div>
         <div id="drinks-list" class="items-list"></div>
       </section>
 
-      <!-- CARDÁPIO — SANDUÍCHES -->
+      <!-- CARDÁPIO — SANDUÍCHES NATURAIS -->
       <section>
         <div class="section-title"><span>Sanduíches Naturais</span></div>
         <div id="sandwiches-list" class="items-list"></div>
+      </section>
+
+      <!-- CARDÁPIO — CONVENIÊNCIA & ENERGIA -->
+      <section>
+        <div class="section-title">
+          <span>Conveniência &amp; Energia</span>
+          <span class="tag">Entrega rápida</span>
+        </div>
+        <div id="convenience-list" class="items-list"></div>
       </section>
 
       <!-- 3. BLOCO DE ENTREGA SEM FRICÇÃO -->
@@ -1194,7 +1199,7 @@
       </div>
 
       <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">
-        Por padrão, o app roda em <strong>Modo Simulação (MVP)</strong> para você testar agora. Para ativar cobrança real, suba o endpoint abaixo em Node.js no Cloud Run:
+        Por padrão, o app roda em <strong>Modo Simulação (MVP)</strong> para você testar agora. Os pedidos já são enviados automaticamente para a planilha <strong>HCoffee 24H - Gestão &amp; Operação</strong>. Para ativar cobrança real, suba o endpoint abaixo em Node.js no Cloud Run:
       </p>
 
       <div class="field-group" style="margin-bottom: 10px;">
@@ -1235,11 +1240,13 @@ app.listen(process.env.PORT || 8080);</div>
 
   <script>
     const STORE_WHATSAPP = "5541995194485";
+    const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbz35YxFSLewat8M57necGjrwNTohsO04a0qOLfru_ZaVdEfsRO212OYhnEMj5_ftushNg/exec";
 
     const MENU_ITEMS = [
       {
         id: "combo-plantao",
         category: "featured",
+        sheetName: "Combo Plantão",
         name: "Combo Plantão",
         desc: "Bebida quente à sua escolha + Sanduíche Natural de Frango",
         price: 18.00,
@@ -1250,6 +1257,7 @@ app.listen(process.env.PORT || 8080);</div>
       {
         id: "espresso",
         category: "drinks",
+        sheetName: "Café Expresso / Quente",
         name: "Espresso (100ml)",
         desc: "Extração intensa de grão torra média",
         price: 6.00,
@@ -1258,6 +1266,7 @@ app.listen(process.env.PORT || 8080);</div>
       {
         id: "coado",
         category: "drinks",
+        sheetName: "Café Expresso / Quente",
         name: "Café Coado Especial (200ml)",
         desc: "Quente, encorpado e sem amargor",
         price: 7.00,
@@ -1266,6 +1275,7 @@ app.listen(process.env.PORT || 8080);</div>
       {
         id: "cafe-com-leite",
         category: "drinks",
+        sheetName: "Café Expresso / Quente",
         name: "Café com Leite Cremoso (200ml)",
         desc: "Café forte com leite quente vaporizado",
         price: 8.50,
@@ -1274,6 +1284,7 @@ app.listen(process.env.PORT || 8080);</div>
       {
         id: "cappuccino",
         category: "drinks",
+        sheetName: "Café Expresso / Quente",
         name: "Cappuccino Cremoso (200ml)",
         desc: "Espresso, leite cremoso e toque de cacau",
         price: 10.00,
@@ -1282,6 +1293,7 @@ app.listen(process.env.PORT || 8080);</div>
       {
         id: "sand-frango",
         category: "sandwiches",
+        sheetName: "Sanduíche Natural",
         name: "Frango Desfiado (180g)",
         desc: "Pão integral, patê leve de frango, cenoura e alface",
         price: 14.00,
@@ -1290,15 +1302,66 @@ app.listen(process.env.PORT || 8080);</div>
       {
         id: "sand-peru",
         category: "sandwiches",
+        sheetName: "Sanduíche Natural",
         name: "Peito de Peru & Queijo Branco",
         desc: "Pão integral, peito de peru e queijo fresco",
         price: 15.00,
         emoji: "🧀"
+      },
+      /* CONVENIÊNCIA & ENERGIA */
+      {
+        id: "trident",
+        category: "convenience",
+        sheetName: "Chiclete Trident",
+        name: "Chiclete Trident",
+        desc: "Menta fresca ou hortelã — ideal para o plantão",
+        price: 4.00,
+        emoji: "🍬"
+      },
+      {
+        id: "mini-refri",
+        category: "convenience",
+        sheetName: "Refrigerante Mini Lata (150ml/220ml - Coca / Zero / Guaraná)",
+        name: "Refrigerante Mini Lata (150ml/220ml)",
+        desc: "Gelado na medida certa para acompanhar o lanche",
+        price: 4.50,
+        emoji: "🥤",
+        options: ["Coca-Cola", "Coca Zero", "Guaraná Antarctica"]
+      },
+      {
+        id: "chocolate-30g",
+        category: "convenience",
+        sheetName: "Chocolate 30g (KitKat / Snickers / Bis)",
+        name: "Chocolate 30g",
+        desc: "KitKat, Snickers ou Bis para energia rápida",
+        price: 6.00,
+        emoji: "🍫"
+      },
+      {
+        id: "salgadinho-30g",
+        category: "convenience",
+        sheetName: "Salgadinho 30g",
+        name: "Salgadinho 30g",
+        desc: "Crocante e prático para matar a fome na hora",
+        price: 6.00,
+        emoji: "🥨"
+      },
+      {
+        id: "monster-473ml",
+        category: "convenience",
+        sheetName: "Energético Monster (473ml)",
+        name: "Energético Monster (473ml)",
+        desc: "Bem gelado para aguentar a madrugada de plantão",
+        price: 14.00,
+        emoji: "⚡"
       }
     ];
 
     const cart = {};
-    let comboDrink = "Café Coado Especial";
+    const selectedOptions = {
+      "combo-plantao": "Café Coado Especial",
+      "mini-refri": "Coca-Cola"
+    };
     let selectedPortaria = "";
     let selectedPayment = "pix";
     let selectedCardType = "Crédito à vista";
@@ -1333,8 +1396,8 @@ app.listen(process.env.PORT || 8080);</div>
       document.body.removeChild(el);
     }
 
-    function selectComboDrink(drink) {
-      comboDrink = drink;
+    function selectItemOption(itemId, optionValue) {
+      selectedOptions[itemId] = optionValue;
       renderMenu();
     }
 
@@ -1350,7 +1413,8 @@ app.listen(process.env.PORT || 8080);</div>
       const containers = {
         featured: document.getElementById("featured-list"),
         drinks: document.getElementById("drinks-list"),
-        sandwiches: document.getElementById("sandwiches-list")
+        sandwiches: document.getElementById("sandwiches-list"),
+        convenience: document.getElementById("convenience-list")
       };
 
       Object.values(containers).forEach(c => (c.innerHTML = ""));
@@ -1360,13 +1424,14 @@ app.listen(process.env.PORT || 8080);</div>
         const card = document.createElement("div");
         card.className = "menu-card" + (item.highlight ? " highlight" : "");
 
+        const optionLabel = item.id === "combo-plantao" ? "Escolha a bebida do combo:" : "Escolha o sabor:";
         const optionsHtml = item.options
           ? `<div class="combo-drinks">
-               <span class="combo-drinks-label">Escolha a bebida do combo:</span>
+               <span class="combo-drinks-label">${optionLabel}</span>
                <div class="drink-pills">
                  ${item.options
                    .map(
-                     opt => `<button type="button" class="drink-pill ${comboDrink === opt ? "active" : ""}" onclick="selectComboDrink('${opt}')">${opt}</button>`
+                     opt => `<button type="button" class="drink-pill ${selectedOptions[item.id] === opt ? "active" : ""}" onclick="selectItemOption('${item.id}', '${opt}')">${opt}</button>`
                    )
                    .join("")}
                </div>
@@ -1406,8 +1471,15 @@ app.listen(process.env.PORT || 8080);</div>
         if (q > 0) {
           count += q;
           total += q * item.price;
-          const displayName = item.id === "combo-plantao" ? `${item.name} (${comboDrink})` : item.name;
-          list.push({ name: displayName, qty: q, price: item.price });
+          const opt = selectedOptions[item.id];
+          const displayName = opt ? `${item.name} (${opt})` : item.name;
+          list.push({
+            id: item.id,
+            sheetName: item.sheetName || item.name,
+            name: displayName,
+            qty: q,
+            price: item.price
+          });
         }
       });
 
@@ -1502,6 +1574,19 @@ app.listen(process.env.PORT || 8080);</div>
       document.getElementById("error-box").classList.remove("show");
     }
 
+    async function enviarPedidoParaPlanilha(pedido) {
+      try {
+        await fetch(SHEET_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(pedido)
+        });
+      } catch (err) {
+        console.warn("Erro ao registrar na planilha:", err);
+      }
+    }
+
     async function submitOrder() {
       hideError();
       const { count, total, list } = getTotals();
@@ -1538,6 +1623,23 @@ app.listen(process.env.PORT || 8080);</div>
       const done = document.getElementById("status-done");
       const loadingTitle = document.getElementById("loading-title");
 
+      const pedidoId = `HC-${Date.now().toString().slice(-4)}`;
+      const sheetPayment =
+        selectedPayment === "pix"
+          ? "Pix"
+          : selectedPayment === "card"
+          ? "Cartão Mercado Pago"
+          : "Portaria";
+
+      const sheetPayload = {
+        pedidoId,
+        cliente: name,
+        portaria: selectedPortaria,
+        pagamento: sheetPayment,
+        status: selectedPayment === "delivery" ? "Pendente" : "Pago",
+        itens: list.map(i => ({ produto: i.sheetName, quantidade: i.qty }))
+      };
+
       modal.classList.add("open");
       done.style.display = "none";
 
@@ -1566,20 +1668,25 @@ app.listen(process.env.PORT || 8080);</div>
           }
         }
 
+        // Grava automaticamente na planilha Google Sheets
+        enviarPedidoParaPlanilha(sheetPayload);
+
         setTimeout(() => {
           loading.style.display = "none";
-          renderDone(name, notes, list, total, payLabel, txId);
+          renderDone(name, notes, list, total, payLabel, txId, pedidoId);
         }, 1200);
       } else {
         loading.style.display = "none";
-        renderDone(name, notes, list, total, "PAGAR NA PORTARIA (MAQUININHA / DINHEIRO)", null);
+        // Grava automaticamente na planilha Google Sheets
+        enviarPedidoParaPlanilha(sheetPayload);
+        renderDone(name, notes, list, total, "PAGAR NA PORTARIA (MAQUININHA / DINHEIRO)", null, pedidoId);
       }
     }
 
-    function renderDone(name, notes, list, total, payLabel, txId) {
+    function renderDone(name, notes, list, total, payLabel, txId, pedidoId) {
       document.getElementById("done-subtitle").textContent = txId
-        ? `Aprovado via Mercado Pago • ${txId}`
-        : "Pagamento na entrega (portaria HC)";
+        ? `Pedido ${pedidoId} • Aprovado via Mercado Pago (${txId})`
+        : `Pedido ${pedidoId} • Pagamento na entrega (portaria HC)`;
 
       const itemsHtml = list
         .map(
@@ -1603,7 +1710,7 @@ app.listen(process.env.PORT || 8080);</div>
       `;
 
       const waItems = list.map(i => `• ${i.qty}x ${i.name} (${formatBRL(i.qty * i.price)})`).join("\n");
-      const msg = `*Novo Pedido - HCoffee 24H*\n${waItems}\n\n*Total:* ${formatBRL(total)}\n*Nome:* ${name}\n*Entrega:* ${selectedPortaria}\n*Pagamento:* ${payLabel}${txId ? `\n*ID Transação:* ${txId}` : ""}${notes ? `\n*Obs:* ${notes}` : ""}`;
+      const msg = `*Novo Pedido ${pedidoId} - HCoffee 24H*\n${waItems}\n\n*Total:* ${formatBRL(total)}\n*Nome:* ${name}\n*Entrega:* ${selectedPortaria}\n*Pagamento:* ${payLabel}${txId ? `\n*ID Transação:* ${txId}` : ""}${notes ? `\n*Obs:* ${notes}` : ""}`;
 
       document.getElementById("wa-link").href = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(msg)}`;
       document.getElementById("status-done").style.display = "block";
